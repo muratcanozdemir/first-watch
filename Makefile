@@ -9,6 +9,7 @@ EXPERIMENTS_identity = identity
 EXPERIMENTS_storage = storage binding
 EXPERIMENTS_scaling = scaling
 EXPERIMENTS_zones = zones lose_zone
+EXPERIMENTS_upgrades = upgrade
 EXPERIMENTS_addresses = addresses
 EXPERIMENTS_cilium = addresses_cilium
 export KUBECONFIG = $(CURDIR)/.kubeconfig

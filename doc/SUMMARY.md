@@ -10,3 +10,4 @@
 - [Storage and zones](storage.md)
 - [Node autoscaling](scaling.md)
 - [Losing a zone](zones.md)
+- [Upgrades](upgrades.md)

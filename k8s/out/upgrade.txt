@@ -1,0 +1,21 @@
+$ kubectl get nodes
+first-watch-control-plane   v1.37.0
+first-watch-worker          v1.36.4
+first-watch-worker2         v1.36.4
+
+# a budget that allows no disruption: 2 replicas, at least 2 available
+Cannot evict pod as it would violate the pod's disruption budget.
+
+# at least 1 available
+upgraded first-watch-worker
+upgraded first-watch-worker2
+
+first-watch-control-plane   v1.37.0
+first-watch-worker          v1.37.0
+first-watch-worker2         v1.37.0
+
+# where the two replicas are now
+2 on first-watch-worker
+
+# requests during all of this
+more than 100 answered, 0 failed
