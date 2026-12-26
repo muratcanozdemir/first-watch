@@ -1,0 +1,7 @@
+# 60 requests from zone a
+answered from zone a, under 50 ms
+answered from zone b, 50 ms or more
+answered from zone c, 50 ms or more
+
+# with trafficDistribution: PreferSameZone
+answered from zone a, under 50 ms

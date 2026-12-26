@@ -1,0 +1,18 @@
+before: 3 ready endpoints
+
+# at once
+3 ready endpoints
+answered from zone a
+answered from zone c
+no answer
+
+# once the node is marked unreachable
+node Ready: Unknown
+2 ready endpoints
+answered from zone a
+answered from zone c
+
+# after the Pod has been evicted
+      1 Pending
+      2 Running
+0/4 nodes are available: 2 node(s) didn't match pod topology spread constraints, 2 node(s) had untolerated taint(s).
