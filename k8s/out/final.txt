@@ -1,0 +1,13 @@
+# 1. The shop does not answer.
+a shop Pod: 1/1 Running
+a shop Pod: 1/1 Running
+[Errno 111] Connection refused
+
+# 2. The ledger never starts.
+ledger: Pending
+
+# 3. Nor does the report.
+report: ImagePullBackOff
+
+# 4. The caller is refused by the cloud.
+refused: audience

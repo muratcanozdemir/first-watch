@@ -2,7 +2,7 @@
 
 One small app, run locally. EKS and GKE first; AKS later. No cloud accounts.
 Each chapter: build, break, read the evidence, compare the clouds.
-Tools and labels not yet checked against documentation are marked *to check*.
+All ten chapters are written. AKS is not covered yet.
 
 | Stage | Chapter | Locally | Cloud difference | Label |
 |---|---|---|---|---|
@@ -15,7 +15,10 @@ Tools and labels not yet checked against documentation are marked *to check*.
 | Growing | 7. Node autoscaling (**written**) | Cluster Autoscaler with KWOK | node pools, quotas | Real autoscaler, fake nodes |
 | | 8. Losing a zone (**written**) | cut off a node, `tc netem` | cross-zone behaviour and cost | Imitated |
 | Watch | 9. Upgrades (**written**) | upgrade nodes under load | upgrade policies | Real drain, described policy |
-| | 10. Final watch (**next**) | a broken cluster, no hints | clues that exist only on a cloud | Mixed |
+| | 10. Final watch (**written**) | a broken cluster, no hints | clues that exist only on a cloud | Mixed |
 
-Chapter 3 is the test of the format: if the local version teaches too little
-about the cloud difference, change the format before writing more.
+## Not done
+
+- AKS.
+- Nothing has been run on a real cloud; the cloud comparisons come from the
+  providers' documentation.

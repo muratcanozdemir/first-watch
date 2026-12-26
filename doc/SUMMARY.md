@@ -11,3 +11,4 @@
 - [Node autoscaling](scaling.md)
 - [Losing a zone](zones.md)
 - [Upgrades](upgrades.md)
+- [Final watch](final.md)
