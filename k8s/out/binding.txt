@@ -1,0 +1,4 @@
+binding mode of the default class: WaitForFirstConsumer
+claim with no Pod, 10 s later: Pending
+claim once a Pod wants zone b: Bound
+the volume is tied to a node in zone: b

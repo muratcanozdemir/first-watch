@@ -1,0 +1,7 @@
+first start:  zone a
+after a move: zone a, another node
+starts recorded on the disk: 2
+
+# both nodes of zone a are cordoned; zone b has room
+the Pod is Pending
+0/4 nodes are available: 1 node(s) didn't match PersistentVolume's node affinity, 1 node(s) had untolerated taint(s), 2 node(s) were unschedulable.

@@ -1,0 +1,14 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+# Two zones. The nodes of zone a mount one directory of your machine: a disk
+# that any node of its zone can attach, and no node of another.
+nodes:
+- role: control-plane
+- role: worker
+  labels: {topology.kubernetes.io/zone: a}
+  extraMounts: [{hostPath: /tmp/first-watch-disk, containerPath: /mnt/disk}]
+- role: worker
+  labels: {topology.kubernetes.io/zone: a}
+  extraMounts: [{hostPath: /tmp/first-watch-disk, containerPath: /mnt/disk}]
+- role: worker
+  labels: {topology.kubernetes.io/zone: b}
