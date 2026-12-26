@@ -1,0 +1,17 @@
+$ kubectl get nodes
+first-watch-control-plane   node-role.kubernetes.io/control-plane
+first-watch-worker          <none>
+first-watch-worker2         <none>
+
+$ ls /etc/kubernetes/manifests    # on the control-plane node
+etcd.yaml
+kube-apiserver.yaml
+kube-controller-manager.yaml
+kube-scheduler.yaml
+
+# Pods of the app on each node
+first-watch-worker
+first-watch-worker2
+
+# one request through the Service
+app-POD on a worker

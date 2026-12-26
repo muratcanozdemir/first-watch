@@ -1,0 +1,8 @@
+# the new Pod, 20 s later
+phase=Pending
+node=
+events=0
+scheduler lease last renewed: 15 s or more ago
+
+# the file put back
+ready=3 of 3

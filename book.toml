@@ -1,0 +1,7 @@
+[book]
+title = "first-watch"
+src = "doc"
+language = "en"
+
+[output.html]
+git-repository-url = "https://github.com/muratcanozdemir/first-watch"
