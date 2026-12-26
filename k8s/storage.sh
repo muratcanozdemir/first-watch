@@ -76,4 +76,4 @@ echo
 echo '# both nodes of zone a are cordoned; zone b has room'
 k get pods -l app=keeper --no-headers | awk '{print "the Pod is " $3}'
 k get events --field-selector reason=FailedScheduling --sort-by=.lastTimestamp \
-	-o jsonpath='{.items[-1:].message}{"\n"}' | sed 's/ preemption:.*//'
+	-o jsonpath='{range .items[*]}{.message}{"\n"}{end}' | tail -n 1 | sed 's/ preemption:.*//'

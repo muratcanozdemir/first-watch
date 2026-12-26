@@ -13,4 +13,14 @@ You run everything locally, so each cloud difference carries a label:
 | Imitated | a local stand-in that behaves similarly |
 | Described | cannot be run here; taken from the provider's documentation |
 
+The clouds compared are EKS, GKE and AKS. For AKS that means AKS Standard;
+AKS Automatic turns on by default some of what Standard leaves to you.
+
 Nothing in this book has been run on a real cloud.
+
+Each chapter ends with something to change. To run one experiment again after you
+have changed it, on the cluster its chapter made:
+
+```sh
+KUBECONFIG=$PWD/.kubeconfig sh k8s/run.sh lose_zone   # the name of the script
+```

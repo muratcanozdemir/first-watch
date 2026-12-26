@@ -35,4 +35,4 @@ echo
 echo '# after the Pod has been evicted'
 k get pods -l app=wide --no-headers | awk '{print $3}' | sort | uniq -c
 k get events --field-selector reason=FailedScheduling --sort-by=.lastTimestamp \
-	-o jsonpath='{.items[-1:].message}{"\n"}' | sed 's/ preemption:.*//'
+	-o jsonpath='{range .items[*]}{.message}{"\n"}{end}' | tail -n 1 | sed 's/ preemption:.*//'

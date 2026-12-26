@@ -8,7 +8,8 @@ echo '# 20 replicas asked for, 45 s later'
 k get pods -l app=app --no-headers | awk '{print $3}' | sort | uniq -c
 echo
 echo '# one of the Pods that did not start'
-k get events --field-selector reason=FailedCreatePodSandBox -o jsonpath='{.items[0].message}{"\n"}' |
+k get events --field-selector reason=FailedCreatePodSandBox -o jsonpath='{range .items[*]}{.message}{"\n"}{end}' |
+	head -n 1 |
 	sed -E 's/"[0-9a-f]{32,}"/"ID"/'
 echo
 echo '# addresses leased on the node, one file each'

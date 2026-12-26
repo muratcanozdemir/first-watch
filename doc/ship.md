@@ -37,11 +37,11 @@ stopped being renewed, says that nothing is scheduling at all.
 
 **Described.**
 
-| | Here | EKS | GKE |
-|---|---|---|---|
-| Who runs the control plane | you | AWS | Google |
-| Where cluster state is | etcd on your node | etcd, across three zones | etcd or Spanner |
-| Scheduler's own log | on the node | off until you enable it | off until you enable it |
+| | Here | EKS | GKE | AKS |
+|---|---|---|---|---|
+| Who runs the control plane | you | AWS | Google | Azure |
+| Where cluster state is | etcd on your node | etcd, across three zones | etcd or Spanner | etcd |
+| Scheduler's own log | on the node | off until you enable it | off until you enable it | off until you add a diagnostic setting |
 
 So you cannot make this failure happen there, or fix it by moving a file. The
 Pod's state and its events are still read through the API. The scheduler's own
@@ -51,7 +51,9 @@ decide that before you need it.
 Sources: [EKS architecture](https://docs.aws.amazon.com/eks/latest/userguide/eks-architecture.html),
 [EKS control plane logs](https://docs.aws.amazon.com/eks/latest/userguide/control-plane-logs.html),
 [GKE cluster architecture](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-architecture),
-[GKE logs](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/about-logs).
+[GKE logs](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/about-logs),
+[AKS core concepts](https://learn.microsoft.com/en-us/azure/aks/core-aks-concepts),
+[AKS monitoring](https://learn.microsoft.com/en-us/azure/aks/monitor-aks).
 
 ## Diagnosing
 

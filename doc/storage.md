@@ -43,21 +43,32 @@ cannot go. `kind`'s default volumes are tied to a node, not a zone.
 **Imitated.** The scheduling is real. The disk is a shared directory, and
 nothing enforces that only one node uses it.
 
-| | EKS | GKE |
-|---|---|---|
-| Disk | EBS volume | Persistent Disk |
-| Where it can be attached | only in its availability zone | a zonal disk in its zone; a regional disk in either of two zones |
-| Waiting for the Pod | set `volumeBindingMode` on the StorageClass | the default `standard-rwo` class does |
-| Driver | the EBS CSI driver | built in |
+| | EKS | GKE | AKS |
+|---|---|---|---|
+| Disk | EBS volume | Persistent Disk | Azure Disk |
+| Where it can be attached | in its availability zone; a multi-AZ volume in either of two, after a failover | a zonal disk in its zone; a regional disk in either of two zones | an LRS disk in its zone; a ZRS disk in any of three zones |
+| Waiting for the Pod | set `volumeBindingMode` on the StorageClass | the default `standard-rwo` class does | set `volumeBindingMode` on the StorageClass |
+| Driver | the EBS CSI driver | built in | the Azure Disk CSI driver |
 
-So a single-replica database on a zonal disk is down when its zone is, however
-large the rest of the cluster. A regional disk on GKE survives one of its zones;
-on EKS, plan on replicating in the application or restoring a snapshot.
+So a single-replica database on a single-zone disk is down when its zone is,
+however large the rest of the cluster. Each cloud sells a disk that keeps a copy
+in another zone:
+
+- **EKS:** a multi-AZ volume. EBS does not fail over by itself; the CSI driver
+  does before it attaches the volume on a node in the standby zone.
+- **GKE:** a regional disk.
+- **AKS:** a ZRS disk. From Kubernetes 1.29 the built-in classes make these in a
+  cluster that spans zones. If the old node is affected by the outage, the disk
+  may have to be force detached from it.
 
 Sources: [EBS volumes](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html),
+[EBS multi-AZ volumes](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html),
+[EBS CSI parameters](https://github.com/kubernetes-sigs/aws-ebs-csi-driver/blob/master/docs/parameters.md),
 [EBS CSI on EKS](https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html),
 [persistent volumes on GKE](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/persistent-volumes),
-[StorageClasses](https://kubernetes.io/docs/concepts/storage/storage-classes/).
+[StorageClasses](https://kubernetes.io/docs/concepts/storage/storage-classes/),
+[AKS storage](https://learn.microsoft.com/en-us/azure/aks/concepts-storage),
+[Azure disk redundancy](https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy).
 
 ## Diagnosing
 

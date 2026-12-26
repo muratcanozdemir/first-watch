@@ -41,15 +41,19 @@ signature cannot know that, and accepts it until it expires.
 **Real** token and signature; **Imitated** exchange. No cloud permissions are
 involved.
 
-| | EKS: IAM roles for service accounts | EKS: Pod Identity | GKE: Workload Identity Federation |
-|---|---|---|---|
-| The cloud trusts | the cluster's OIDC issuer, set up in IAM | the Pod Identity service | the project's pool, `PROJECT_ID.svc.id.goog` |
-| What names the Pod | `system:serviceaccount:NS:SA` | an association of a role with a service account | a principal ending in `ns/NS/sa/SA` |
-| Who does the exchange | your SDK, with the security token service | an agent on each node | a metadata server on each node |
+| | EKS: IAM roles for service accounts | EKS: Pod Identity | GKE: Workload Identity Federation | AKS: Entra Workload ID |
+|---|---|---|---|---|
+| The cloud trusts | the cluster's OIDC issuer, set up in IAM | the Pod Identity service | the project's pool, `PROJECT_ID.svc.id.goog` | the cluster's OIDC issuer, named in a federated credential on a managed identity |
+| What names the Pod | `system:serviceaccount:NS:SA` | an association of a role with a service account | a principal ending in `ns/NS/sa/SA` | `system:serviceaccount:NS:SA` |
+| Who does the exchange | your SDK, with the security token service | an agent on each node | a metadata server on each node | your SDK, with Microsoft Entra ID |
 
 With IAM roles for service accounts, the trust policy conditions are the
 `audience` and `subject` of this chapter. A condition that leaves the subject
 open lets every service account that matches take the role.
+
+On AKS the audience is `api://AzureADTokenExchange`. Label the Pod
+`azure.workload.identity/use: "true"`, so that a webhook gives it the token. One
+managed identity holds at most 20 federated credentials.
 
 On GKE, a Pod with `hostNetwork: true` does not get its own identity: it reaches
 the node's metadata server instead.
@@ -57,6 +61,8 @@ the node's metadata server instead.
 Sources: [IAM roles for service accounts](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html),
 [EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html),
 [GKE Workload Identity Federation](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity),
+[AKS workload identity](https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview),
+[setting it up on AKS](https://learn.microsoft.com/en-us/azure/aks/workload-identity-deploy-cluster),
 [projected service account tokens](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/).
 
 ## Diagnosing

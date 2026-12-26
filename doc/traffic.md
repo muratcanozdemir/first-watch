@@ -52,20 +52,24 @@ no backend.
 **Imitated.** The Service, the Gateway objects and the health checks answered by
 the nodes are real. The load balancer is not.
 
-| | EKS | GKE |
-|---|---|---|
-| `LoadBalancer` Service | a Classic Load Balancer unless you install the AWS Load Balancer Controller, which makes Network Load Balancers | a pass-through Network Load Balancer |
-| Reachable from | a Network Load Balancer is internal unless annotated `internet-facing` | external unless annotated as internal |
-| Sends to | instances, or Pod addresses with target type `ip` | nodes |
-| Gateway API | not covered here | built in, with `gke-l7-*` classes |
+| | EKS | GKE | AKS |
+|---|---|---|---|
+| `LoadBalancer` Service | a Classic Load Balancer unless you install the AWS Load Balancer Controller, which makes Network Load Balancers | a pass-through Network Load Balancer | a Standard Load Balancer |
+| Reachable from | a Network Load Balancer is internal unless annotated `internet-facing` | external unless annotated as internal | external unless annotated as internal |
+| Sends to | instances, or Pod addresses with target type `ip` | nodes | nodes |
+| Gateway API | not covered here | built in, with `gke-l7-*` classes | an add-on you enable, with the `approuting-istio` class |
 
-The difference that matters for your application: GKE's pass-through balancer is
-not a proxy, so with `externalTrafficPolicy: Local` the Pod sees the client's own
-address. The stand-in here is a proxy and cannot show that.
+The difference that matters for your application: the balancers of GKE and AKS
+can deliver the client's own address. With `externalTrafficPolicy: Local` the Pod
+sees it; on AKS with the default, `Cluster`, it sees a node's. The stand-in here
+is a proxy and cannot show that.
 
 Sources: [EKS load balancing](https://docs.aws.amazon.com/eks/latest/userguide/network-load-balancing.html),
 [GKE LoadBalancer Services](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/service-load-balancer),
-[GKE Gateway API](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/gateway-api).
+[GKE Gateway API](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/gateway-api),
+[AKS load balancer](https://learn.microsoft.com/en-us/azure/aks/configure-load-balancer-standard),
+[AKS internal load balancer](https://learn.microsoft.com/en-us/azure/aks/internal-lb),
+[AKS Gateway API](https://learn.microsoft.com/en-us/azure/aks/app-routing-gateway-api).
 
 ## Diagnosing
 

@@ -53,23 +53,28 @@ an expired credential can go unnoticed until something restarts or moves.
 **Imitated.** A password in a file stands in for a cloud identity that hands out
 short-lived tokens. No cloud identity or token is involved.
 
-| | EKS | GKE |
-|---|---|---|
-| Registry | ECR | Artifact Registry |
-| What lets a node pull | the node's IAM role, with ECR pull permissions | the node's service account, with `roles/artifactregistry.reader` |
-| Pull Secret in the Pod | not part of the documented setup | not needed for the same project |
-| A token you get by hand lasts | 12 hours | 60 minutes |
+| | EKS | GKE | AKS |
+|---|---|---|---|
+| Registry | ECR | Artifact Registry | Azure Container Registry |
+| What lets a node pull | the node's IAM role, with ECR pull permissions | the node's service account, with `roles/artifactregistry.reader` | the kubelet's managed identity, with `AcrPull` |
+| Pull Secret in the Pod | not part of the documented setup | not needed for the same project | not needed once the registry is attached |
+| A token you get by hand lasts | 12 hours | 60 minutes | 3 hours |
 
 The last row is about logging in from your own machine or from CI: a password
 copied into a `docker-registry` Secret stops working when the token does.
 
-On either cloud, a pull that fails in one project or account and works in another
+An Azure registry set to repository permissions asks for `Container Registry
+Repository Reader` in place of `AcrPull`.
+
+On any of them, a pull that fails in one project or account and works in another
 is a permission on the registry: grant it to the identity of the node.
 
 Sources: [ECR authentication](https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html),
 [ECR on EKS](https://docs.aws.amazon.com/AmazonECR/latest/userguide/ECR_on_EKS.html),
 [Artifact Registry authentication](https://docs.cloud.google.com/artifact-registry/docs/docker/authentication),
-[Artifact Registry with GKE](https://docs.cloud.google.com/artifact-registry/docs/integrate-gke).
+[Artifact Registry with GKE](https://docs.cloud.google.com/artifact-registry/docs/integrate-gke),
+[ACR with AKS](https://learn.microsoft.com/en-us/azure/aks/cluster-container-registry-integration),
+[ACR authentication](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-authentication).
 
 ## Diagnosing
 
