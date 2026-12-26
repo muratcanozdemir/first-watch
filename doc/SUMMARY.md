@@ -8,3 +8,4 @@
 - [Traffic in](traffic.md)
 - [Workload identity](identity.md)
 - [Storage and zones](storage.md)
+- [Node autoscaling](scaling.md)

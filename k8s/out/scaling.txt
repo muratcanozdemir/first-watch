@@ -1,0 +1,10 @@
+# 3 replicas of 1.5 CPUs each, on nodes of 4 CPUs
+fake nodes: 2, running: 3, pending: 0
+pod triggered scale-up: [{small 0->2 (max: 3)}]
+
+# 9 replicas; the group may have 3 nodes
+fake nodes: 3, running: 6, pending: 3
+pod didn't trigger scale-up: 1 max node group size reached
+
+# no replicas, until the autoscaler takes the nodes away
+fake nodes: 0, running: 0, pending: 0

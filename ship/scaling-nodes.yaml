@@ -1,0 +1,37 @@
+# The autoscaler's one node group: up to three nodes of 4 CPUs, none of them real.
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: kwok-provider-config}
+data:
+  config: |
+    apiVersion: v1alpha1
+    readNodesFrom: configmap
+    nodegroups:
+      fromNodeLabelKey: kwok-nodegroup
+    configmap:
+      name: kwok-provider-templates
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: kwok-provider-templates}
+data:
+  # The provider reads this key, whatever the config says.
+  templates: |
+    apiVersion: v1
+    kind: List
+    items:
+    - apiVersion: v1
+      kind: Node
+      metadata:
+        name: small
+        annotations:
+          cluster-autoscaler.kwok.nodegroup/min-count: "0"
+          cluster-autoscaler.kwok.nodegroup/max-count: "3"
+        labels:
+          kwok-nodegroup: small
+          kubernetes.io/arch: amd64
+          kubernetes.io/os: linux
+          kubernetes.io/hostname: small
+      status:
+        allocatable: {cpu: "4", memory: 16Gi, pods: "110"}
+        capacity: {cpu: "4", memory: 16Gi, pods: "110"}

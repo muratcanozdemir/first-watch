@@ -12,8 +12,8 @@ Tools and labels not yet checked against documentation are marked *to check*.
 | | 4. Traffic in (**written**) | cloud-provider-kind, Gateway API | load balancers, health checks | Imitated |
 | Identity | 5. Workload identity (**written**) | verify a service account token | EKS and GKE identity | Real token, imitated exchange |
 | Keeping | 6. Storage and zones (**written**) | zone labels, a stranded volume | zonal disks | Imitated |
-| Growing | 7. Node autoscaling (**next**) | Karpenter or Cluster Autoscaler with KWOK | node pools, quotas | Real autoscaler, fake nodes, *to check* |
-| | 8. Losing a zone | cut off a node, `tc netem` | cross-zone behaviour and cost | Imitated |
+| Growing | 7. Node autoscaling (**written**) | Cluster Autoscaler with KWOK | node pools, quotas | Real autoscaler, fake nodes |
+| | 8. Losing a zone (**next**) | cut off a node, `tc netem` | cross-zone behaviour and cost | Imitated |
 | Watch | 9. Upgrades | upgrade nodes under load | upgrade policies | Real drain, described policy |
 | | 10. Final watch | a broken cluster, no hints | clues that exist only on a cloud | Mixed |
 

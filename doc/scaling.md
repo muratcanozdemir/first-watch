@@ -1,0 +1,66 @@
+# Node autoscaling
+
+**Question:** what adds a node, and what stops it?
+
+An autoscaler does not watch load. It watches for Pods that cannot be scheduled,
+and asks whether a new node of some group would take them.
+
+## Build it
+
+`make up V=scaling` installs the
+[Cluster Autoscaler](https://github.com/kubernetes/autoscaler/tree/cluster-autoscaler-1.36.2/cluster-autoscaler/cloudprovider/kwok)
+with its `kwok` provider, and [KWOK](https://kwok.sigs.k8s.io/) to play the
+kubelet. The nodes it adds are objects in the API with nothing behind them.
+
+```yaml
+{{#include ../ship/scaling-nodes.yaml}}
+```
+
+## Scale up, hit the limit, scale down
+
+```sh
+{{#include ../k8s/scaling.sh}}
+```
+
+```text
+{{#include ../k8s/out/scaling.txt}}
+```
+
+The number of nodes follows the Pods' requests, not what they use: these Pods run
+nothing at all. At the group's maximum the Pods stay `Pending`, and the event
+says which limit was hit. Scale-down waits a while before it removes a node that
+is no longer needed; here that wait is cut to a minute.
+
+## On the clouds
+
+**Real** autoscaler and scheduler; **Imitated** nodes. Nothing boots, so a node
+is `Ready` far sooner than a machine would be.
+
+| | EKS | GKE |
+|---|---|---|
+| Who adds nodes | Auto Mode or Karpenter, or Cluster Autoscaler on Auto Scaling groups | the cluster autoscaler, per node pool |
+| What bounds it | the limits you give it, and account quotas | the pool's size limits, and project quotas |
+| Choosing a machine size | Karpenter chooses from the types you allow | from the pool's machine type, or compute classes |
+
+On a cloud a scale-up can fail for reasons this chapter cannot show: a quota, no
+capacity in the zone, or a subnet with no addresses left
+([chapter 3](pod_addresses.md)).
+
+Sources: [EKS autoscaling](https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html),
+[GKE cluster autoscaler](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler).
+
+## Diagnosing
+
+For Pods that stay `Pending` in a cluster that should grow:
+
+1. `kubectl describe pod $POD`. `TriggeredScaleUp` means a node is on its way.
+2. `NotTriggerScaleUp` gives the reasons: a maximum reached, or no group whose
+   node would take the Pod.
+3. No event of either kind: is the autoscaler running, and does its log show
+   errors? One that fails on every pass adds nothing and tells the Pod nothing.
+
+## Change one thing
+
+Give the `burst` Pods the annotation
+`cluster-autoscaler.kubernetes.io/safe-to-evict: "false"`, and scale to one
+replica instead of none at the end. Predict which nodes remain.
