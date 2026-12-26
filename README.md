@@ -21,5 +21,5 @@ make test      # the book's includes and links
 make down      # remove the cluster and the registry
 ```
 
-The plan is in [ROADMAP.md](ROADMAP.md). Code is [MIT](LICENSE); the text in
+Code is [MIT](LICENSE); the text in
 `doc/` is [CC BY 4.0](LICENSE-docs).
