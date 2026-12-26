@@ -5,6 +5,7 @@ V = ship
 EXPERIMENTS_ship = ship no_scheduler
 EXPERIMENTS_images = images_secret images_node
 EXPERIMENTS_traffic = load_balancer gateway
+EXPERIMENTS_identity = identity
 EXPERIMENTS_addresses = addresses
 EXPERIMENTS_cilium = addresses_cilium
 export KUBECONFIG = $(CURDIR)/.kubeconfig

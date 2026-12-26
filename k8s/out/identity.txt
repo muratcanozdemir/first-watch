@@ -1,0 +1,17 @@
+# what the token says
+iss: https://kubernetes.default.svc.cluster.local
+aud: ['sts.first-watch.example']
+sub: system:serviceaccount:first-watch:reader
+lifetime: 3600 s
+bound to Pod: reader
+
+# what the exchange answers
+reader, its cloud token:     granted
+other, its cloud token:      refused: subject
+reader, its API token:       refused: audience
+reader, with edited claims:  refused: bad signature
+
+# the Pod is deleted; the same token is used again
+cluster, before: authenticated=true
+cluster, after:  authenticated=false
+exchange, after: granted
