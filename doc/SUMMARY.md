@@ -3,4 +3,5 @@
 [Before you start](introduction.md)
 
 - [The ship](ship.md)
+- [Images](images.md)
 - [Pod addresses](pod_addresses.md)

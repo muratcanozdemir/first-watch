@@ -3,6 +3,7 @@
 # Each variant is a cluster of its own (ship/V.yaml). One exists at a time.
 V = ship
 EXPERIMENTS_ship = ship no_scheduler
+EXPERIMENTS_images = images_secret images_node
 EXPERIMENTS_addresses = addresses
 EXPERIMENTS_cilium = addresses_cilium
 export KUBECONFIG = $(CURDIR)/.kubeconfig
@@ -15,7 +16,7 @@ up: ## make the cluster for V, the registry and the app (V=ship)
 
 down: ## remove the cluster and the registry
 	kind delete cluster --name first-watch
-	-docker rm -f first-watch-registry
+	-docker rm -f first-watch-registry first-watch-private
 
 outputs: ## run V's experiments and rewrite their saved output (needs `make up`)
 	for n in $(EXPERIMENTS_$(V)); do echo $$n; sh k8s/run.sh $$n >k8s/out/$$n.txt || exit 1; done
