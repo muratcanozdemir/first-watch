@@ -7,6 +7,7 @@ cd "$(dirname "$0")"
 	{ echo "refusing: the current context is not kind-first-watch" >&2; exit 1; }
 k() { kubectl -n first-watch "$@"; }
 node() { docker exec first-watch-control-plane "$@"; }
+apply() { k apply -f - >/dev/null; }
 # Every experiment starts from two ready replicas.
 k scale deploy/app --replicas=2 >/dev/null
 k rollout status deploy/app --timeout=180s >/dev/null

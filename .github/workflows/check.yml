@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [ship, images, addresses, cilium]
+        variant: [ship, images, addresses, cilium, traffic]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

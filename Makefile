@@ -4,6 +4,7 @@
 V = ship
 EXPERIMENTS_ship = ship no_scheduler
 EXPERIMENTS_images = images_secret images_node
+EXPERIMENTS_traffic = load_balancer gateway
 EXPERIMENTS_addresses = addresses
 EXPERIMENTS_cilium = addresses_cilium
 export KUBECONFIG = $(CURDIR)/.kubeconfig
@@ -15,6 +16,8 @@ up: ## make the cluster for V, the registry and the app (V=ship)
 	sh ship/up.sh $(V)
 
 down: ## remove the cluster and the registry
+	-docker rm -f first-watch-cloud
+	-docker ps -aq --filter label=io.x-k8s.cloud-provider-kind.cluster=first-watch | xargs -r docker rm -f
 	kind delete cluster --name first-watch
 	-docker rm -f first-watch-registry first-watch-private
 

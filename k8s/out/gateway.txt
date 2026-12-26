@@ -1,0 +1,9 @@
+Accepted=True Accepted
+ResolvedRefs=True ResolvedRefs
+Host app.example: 200
+Host other.example: 404
+
+# the route now names a Service that does not exist
+Accepted=True Accepted
+ResolvedRefs=False BackendNotFound
+Host app.example: 500
