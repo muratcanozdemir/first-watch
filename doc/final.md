@@ -78,5 +78,15 @@ long, and whether you may read it.
 
 ## Change one thing
 
-Fix the four faults, one at a time, with `kubectl`. Before each fix, predict what
-the output will say after it.
+Fix the four faults, one at a time, with `kubectl`. Before each fix, predict
+whether Kubernetes will let you change the object as it is, or make you replace
+it. Check each with `kubectl`, not with `make outputs`, which breaks all four
+again. For the caller, ask the exchange:
+
+```sh
+export KUBECONFIG=$PWD/.kubeconfig
+kubectl get --raw /openid/v1/jwks >/tmp/jwks.json
+kubectl -n first-watch exec caller -- cat /var/run/tokens/cloud |
+  python3 src/sts.py /tmp/jwks.json https://kubernetes.default.svc.cluster.local \
+    sts.first-watch.example system:serviceaccount:first-watch:default
+```

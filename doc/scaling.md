@@ -36,18 +36,23 @@ is no longer needed; here that wait is cut to a minute.
 **Real** autoscaler and scheduler; **Imitated** nodes. Nothing boots, so a node
 is `Ready` far sooner than a machine would be.
 
-| | EKS | GKE |
-|---|---|---|
-| Who adds nodes | Auto Mode or Karpenter, or Cluster Autoscaler on Auto Scaling groups | the cluster autoscaler, per node pool |
-| What bounds it | the limits you give it, and account quotas | the pool's size limits, and project quotas |
-| Choosing a machine size | Karpenter chooses from the types you allow | from the pool's machine type, or compute classes |
+| | EKS | GKE | AKS |
+|---|---|---|---|
+| Who adds nodes | Auto Mode or Karpenter, or Cluster Autoscaler on Auto Scaling groups | the cluster autoscaler, per node pool | node auto-provisioning (Karpenter), or the cluster autoscaler per node pool |
+| What bounds it | the limits you give it, and account quotas | the pool's size limits, and project quotas | the limits you give it, and subscription quotas |
+| Choosing a machine size | Karpenter chooses from the types you allow | from the pool's machine type, or compute classes | Karpenter chooses, or the pool's VM size |
 
 On a cloud a scale-up can fail for reasons this chapter cannot show: a quota, no
 capacity in the zone, or a subnet with no addresses left
 ([chapter 3](pod_addresses.md)).
 
+The AKS cluster autoscaler is not zone-aware. If your Pods must spread across
+zones, give each zone its own node pool.
+
 Sources: [EKS autoscaling](https://docs.aws.amazon.com/eks/latest/userguide/autoscaling.html),
-[GKE cluster autoscaler](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler).
+[GKE cluster autoscaler](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler),
+[AKS cluster autoscaler](https://learn.microsoft.com/en-us/azure/aks/cluster-autoscaler-overview),
+[AKS node auto-provisioning](https://learn.microsoft.com/en-us/azure/aks/node-auto-provisioning).
 
 ## Diagnosing
 
@@ -62,5 +67,7 @@ For Pods that stay `Pending` in a cluster that should grow:
 ## Change one thing
 
 Give the `burst` Pods the annotation
-`cluster-autoscaler.kubernetes.io/safe-to-evict: "false"`, and scale to one
-replica instead of none at the end. Predict which nodes remain.
+`cluster-autoscaler.kubernetes.io/safe-to-evict: "false"`. At the end of
+`scaling.sh`, scale to one replica instead of none, and remove the lines after
+that, which wait for every node to go. Predict which nodes remain, then watch
+`kubectl get nodes` for five minutes.

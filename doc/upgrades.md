@@ -37,24 +37,31 @@ to be withdrawn.
 node is upgraded in place by replacing one file, where managed node pools
 replace the node with a new one.
 
-| | EKS | GKE |
-|---|---|---|
-| Who starts a control plane upgrade | you, until extended support ends | Google, on a schedule you can shape with release channels and windows |
-| Versions at a time | one minor | one minor |
-| Nodes | managed node groups are not upgraded with the control plane | node pools are auto-upgraded by default |
-| A budget that blocks a node drain | a managed node group update fails after 15 minutes, unless forced | a surge upgrade waits up to an hour, then evicts anyway |
+| | EKS | GKE | AKS |
+|---|---|---|---|
+| Who starts a control plane upgrade | you, until extended support ends | Google, on a schedule you can shape with release channels and windows | you, or an auto-upgrade channel you set |
+| Versions at a time | one minor | one minor | one minor |
+| Nodes | managed node groups are not upgraded with the control plane | node pools are auto-upgraded by default | upgraded with the control plane unless you upgrade it alone |
+| A budget that blocks a node drain | a managed node group update fails after 15 minutes, unless forced | a surge upgrade waits up to an hour, then evicts anyway | the upgrade fails after the drain timeout, 30 minutes by default, unless you force it or have it set the node aside |
 
-The last row matters most: the budget that protects your app can fail an upgrade
-on one cloud and be overridden on the other.
+The last row matters most: by default, the budget that protects your app can
+fail an upgrade on EKS and AKS, and is overridden on GKE.
 
 EKS supports a minor version for 14 months, then 12 more at extra cost, and then
-upgrades the control plane itself.
+upgrades the control plane itself. AKS supports three minor versions, and up to
+about two years for one version with long-term support on its Premium tier. From
+1 June 2027 it upgrades clusters left on an unsupported version, and may override
+a disruption budget to do it.
 
 Sources: [EKS cluster upgrades](https://docs.aws.amazon.com/eks/latest/userguide/update-cluster.html),
 [EKS node update behaviour](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html),
 [EKS versions](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html),
 [GKE cluster upgrades](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-upgrades),
-[GKE node upgrade strategies](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/node-pool-upgrade-strategies).
+[GKE node upgrade strategies](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/node-pool-upgrade-strategies),
+[AKS upgrade options](https://learn.microsoft.com/en-us/azure/aks/upgrade-options),
+[AKS drain failures](https://learn.microsoft.com/en-us/troubleshoot/azure/azure-kubernetes/create-upgrade-delete/error-code-poddrainfailure),
+[AKS versions](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions),
+[AKS long-term support](https://learn.microsoft.com/en-us/azure/aks/long-term-support).
 
 ## Diagnosing
 
@@ -67,5 +74,14 @@ For an upgrade that does not finish:
 
 ## Change one thing
 
-Before the upgrade, set the Deployment to one replica and keep `minAvailable: 1`.
-Predict what the first drain does.
+On a fresh cluster, run one replica under a budget that wants one:
+
+```sh
+export KUBECONFIG=$PWD/.kubeconfig
+kubectl -n first-watch scale deploy/app --replicas=1
+kubectl -n first-watch create pdb app --selector=app=app --min-available=1
+kubectl -n first-watch get pods -o wide   # repeat until one Pod is listed
+```
+
+Predict what a drain of the node that runs the Pod does, then try it with
+`kubectl drain $NODE --ignore-daemonsets --timeout=30s`.
