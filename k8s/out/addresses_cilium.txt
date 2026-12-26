@@ -1,0 +1,14 @@
+# 20 replicas asked for, 45 s later
+      8 ContainerCreating
+     12 Running
+
+# one of the Pods that did not start
+Failed to create pod sandbox: rpc error: code = Unknown desc = failed to setup network for sandbox "ID": plugin type="cilium-cni" failed (add): unable to allocate IP via local cilium agent: [POST /ipam][502] postIpamFailure "range is full"
+
+# who holds the addresses, from the agent on that node
+     12 a Pod of the app
+      1 health
+      1 router
+
+# Service rules in iptables on the node, which kube-proxy writes
+none

@@ -12,8 +12,8 @@ No cloud account is needed. Each cloud difference is labelled:
 - **Described**: cannot be run here; the provider's documentation is linked.
 
 ```sh
-make up        # three-node kind cluster and a local registry (Docker, kind, kubectl)
-make outputs   # run every experiment and rewrite its saved output
+make up        # cluster for variant V (default ship) and a local registry (Docker, kind, kubectl, Helm)
+make outputs   # run that variant's experiments and rewrite their saved output
 make check     # the same, and fail if any output changed
 make test      # the book's includes and links
 make down      # remove the cluster and the registry

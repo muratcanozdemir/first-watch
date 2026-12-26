@@ -1,20 +1,24 @@
 .PHONY: help up down outputs check test book
 
-EXPERIMENTS = ship no_scheduler
+# Each variant is a cluster of its own (ship/V.yaml). One exists at a time.
+V = ship
+EXPERIMENTS_ship = ship no_scheduler
+EXPERIMENTS_addresses = addresses
+EXPERIMENTS_cilium = addresses_cilium
 export KUBECONFIG = $(CURDIR)/.kubeconfig
 
 help: ## list the targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*## /\t/'
 
-up: ## make the cluster, the registry and the app
-	sh ship/up.sh
+up: ## make the cluster for V, the registry and the app (V=ship)
+	sh ship/up.sh $(V)
 
 down: ## remove the cluster and the registry
 	kind delete cluster --name first-watch
 	-docker rm -f first-watch-registry
 
-outputs: ## run every experiment and rewrite its saved output (needs `make up`)
-	for n in $(EXPERIMENTS); do echo $$n; sh k8s/run.sh $$n >k8s/out/$$n.txt || exit 1; done
+outputs: ## run V's experiments and rewrite their saved output (needs `make up`)
+	for n in $(EXPERIMENTS_$(V)); do echo $$n; sh k8s/run.sh $$n >k8s/out/$$n.txt || exit 1; done
 
 check: outputs ## fail if any output differs from what is committed
 	git diff --exit-code -- k8s/out

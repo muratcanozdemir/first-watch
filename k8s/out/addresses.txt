@@ -1,0 +1,15 @@
+$ kubectl get node first-watch-worker -o jsonpath={.spec.podCIDR}
+10.244.0.16/28
+
+# 20 replicas asked for, 45 s later
+      7 ContainerCreating
+     13 Running
+
+# one of the Pods that did not start
+Failed to create pod sandbox: rpc error: code = Unknown desc = failed to setup network for sandbox "ID": plugin type="ptp" failed (add): failed to allocate for range 0: no IP addresses available in range set: 10.244.0.17-10.244.0.30
+
+# addresses leased on the node, one file each
+13
+
+# Service rules in iptables on the node, which kube-proxy writes
+some

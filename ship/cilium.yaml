@@ -1,0 +1,17 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  disableDefaultCNI: true
+  # Cilium does the Services too, as on GKE Dataplane V2.
+  kubeProxyMode: none
+nodes:
+- role: control-plane
+- role: worker
+kubeadmConfigPatches:
+# Sixteen addresses for each node, where kind's default is 256.
+- |
+  kind: ClusterConfiguration
+  apiVersion: kubeadm.k8s.io/v1beta4
+  controllerManager:
+    extraArgs:
+    - {name: node-cidr-mask-size, value: "28"}
