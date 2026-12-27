@@ -1,0 +1,13 @@
+# the node gives Pods 600Mi, and takes 12 Pods
+
+# 12 tiny Pods, beside the two that every node runs
+running: 10, pending: 2
+Too many pods
+
+# a Pod that takes 100Mi with a limit of 64Mi
+limited: exit code 137
+
+# no limits: quiet asked for nothing, modest and greedy for some
+quiet: Running
+modest: Running
+greedy: Evicted

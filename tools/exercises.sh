@@ -167,11 +167,18 @@ egress() {
 	run
 	expect '30 connections, held open:        20 of 30 answered'
 }
+node_reserve() {
+	change reserve 's/requests: {memory: 50Mi}/requests: {memory: 360Mi}/'
+	run
+	expect 'quiet: Evicted'
+	expect 'greedy: Running'
+}
 
 case $1 in
 addresses) pod_addresses ;;
 cilium) echo 'no exercise of its own' ;;
 hpa) more_pods ;;
+reserve) node_reserve ;;
 *) "$1" ;;
 esac
 echo "exercise $1: as the chapter says"

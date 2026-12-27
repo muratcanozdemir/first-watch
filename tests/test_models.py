@@ -12,6 +12,7 @@ from addresses import node_blocks, per_block, per_eks_node  # noqa: E402
 from hpa import replicas_wanted, settled, simulate  # noqa: E402
 from names import lookup, searches  # noqa: E402
 from nat import run  # noqa: E402
+from node import allocatable, eviction_order, gke_tiers  # noqa: E402
 from scaling import scale  # noqa: E402
 from spread import lose, why  # noqa: E402
 
@@ -46,6 +47,20 @@ class HpaTest(unittest.TestCase):
 
     def test_pods_that_are_starting_damp_the_next_step(self):
         self.assertEqual(replicas_wanted(2, 1, 200, 100), 2)
+
+
+class NodeTest(unittest.TestCase):
+    def test_the_saved_evictions(self):
+        pods = [("quiet", 100, 0, 0), ("modest", 150, 160, 0), ("greedy", 330, 50, 0)]
+        self.assertIn(f"{eviction_order(pods)[0]}: Evicted", saved("reserve"))
+        pods[2] = ("greedy", 330, 360, 0)  # the exercise
+        self.assertEqual(eviction_order(pods)[0], "quiet")
+
+    def test_the_published_examples(self):
+        # AKS's page: 8 GB and 30 Pods reserve 650 MB; 4 GB and 70 Pods, a quarter.
+        self.assertEqual(8000 - allocatable("AKS", 8000, 30), 650 + 100)
+        self.assertEqual(4000 - allocatable("AKS", 4000, 70), 1000 + 100)
+        self.assertEqual(gke_tiers(16 * 1024), 1024 + 819 + 819)
 
 
 class NatTest(unittest.TestCase):
