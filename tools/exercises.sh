@@ -150,6 +150,13 @@ evidence() {
 	run
 	expect 'order 17 failed: disk full' # still readable while the Pod exists
 }
+names() {
+	change names 's/^  terminationGracePeriodSeconds: 0$/&\n  dnsConfig: {options: [{name: ndots, value: "2"}]}/'
+	run
+	expect '# api.shop.example: resolved'
+	grep -A2 -xF '# api.shop.example: resolved' "$work/out" | grep -qxF '  queries: 2'
+	grep -A3 -xF '# app.first-watch: resolved' "$work/out" | grep -qxF '  queries: 4'
+}
 
 case $1 in
 addresses) pod_addresses ;;
