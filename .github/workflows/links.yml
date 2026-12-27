@@ -1,0 +1,23 @@
+name: Check external links
+
+# Provider pages move without any commit here. This is kept apart from the other
+# checks, so that someone else's outage does not block a merge.
+on:
+  schedule:
+    - cron: "41 4 * * 1"
+  pull_request:
+    paths: [tools/links.py, .github/workflows/links.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make links

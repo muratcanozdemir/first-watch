@@ -1,4 +1,4 @@
-.PHONY: help up down outputs check test assets site book
+.PHONY: help up down outputs check test links assets site book
 
 # Each variant is a cluster of its own (ship/V.yaml). One exists at a time.
 V = ship
@@ -35,6 +35,9 @@ check: outputs ## fail if any output differs from what is committed
 
 test: ## the models, the demos' code, includes and links
 	python3 -m unittest discover -t . -s tests
+
+links: ## fetch every external link in the book
+	python3 tools/links.py
 
 assets: ## fetch what the in-browser demos run on
 	sh tools/fetch.sh
