@@ -1,0 +1,16 @@
+# the webhook answers
+plain Pod: created
+forbidden Pod: refused, that label is not allowed
+
+# its Pod is lost
+doorman: 0 ready
+plain Pod: refused, failed calling webhook
+its own replacement: failed calling webhook
+
+# failurePolicy: Ignore, and still nobody there
+forbidden Pod: created
+
+# Fail again, and leave its own namespace out
+doorman: 1 ready
+forbidden Pod: refused, that label is not allowed
+doorman: 1 ready

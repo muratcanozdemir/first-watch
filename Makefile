@@ -19,6 +19,7 @@ EXPERIMENTS_names = names
 EXPERIMENTS_hpa = hpa
 EXPERIMENTS_egress = egress
 EXPERIMENTS_reserve = reserve
+EXPERIMENTS_webhook = webhook
 EXPERIMENTS_addresses = addresses
 EXPERIMENTS_cilium = addresses_cilium
 export KUBECONFIG = $(CURDIR)/.kubeconfig
