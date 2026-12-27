@@ -1,0 +1,21 @@
+# Symptom index
+
+Start from what you see. Each link goes to the steps in that chapter.
+
+| What you see | Where to look |
+|---|---|
+| A Pod is `Pending`, with no events | [The ship](ship.md#diagnosing) |
+| `ImagePullBackOff` | [Images](images.md#diagnosing) |
+| `ContainerCreating` for a long time, with `FailedCreatePodSandBox` | [Pod addresses](pod_addresses.md#diagnosing) |
+| A `LoadBalancer` Service with no external address, or one that does not answer | [Traffic in](traffic.md#diagnosing) |
+| A Gateway route that answers 404 or 500 | [Traffic in](traffic.md#diagnosing) |
+| "Access denied" from a cloud service | [Workload identity](identity.md#diagnosing) |
+| `volume node affinity conflict` | [Storage and zones](storage.md#diagnosing) |
+| Pods are `Pending` and no node is added | [Node autoscaling](scaling.md#diagnosing) |
+| Some requests fail while nodes of one zone are not ready | [Losing a zone](zones.md#diagnosing) |
+| Replacement Pods stay `Pending` after a zone is lost | [Losing a zone](zones.md#diagnosing) |
+| An upgrade or a node drain does not finish | [Upgrades](upgrades.md#diagnosing) |
+
+For what happens inside a container or a node, such as `CrashLoopBackOff` or
+`OOMKilled`, use underkube's
+[symptom index](https://muratcanozdemir.github.io/underkube/symptoms.html).
