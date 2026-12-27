@@ -91,4 +91,6 @@ Give the `burst` Pods the annotation
 `cluster-autoscaler.kubernetes.io/safe-to-evict: "false"`. At the end of
 `scaling.sh`, scale to one replica instead of none, and remove the lines after
 that, which wait for every node to go. Predict which nodes remain, then watch
-`kubectl get nodes` for five minutes.
+`kubectl get nodes` for ten minutes. An empty node can take longer to go than
+the one-minute wait suggests: one that the autoscaler has just found it cannot
+remove is not looked at again for five minutes.

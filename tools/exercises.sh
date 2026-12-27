@@ -74,7 +74,7 @@ scaling() {
 	change scaling \
 		-e 's/^    metadata: {labels: {app: burst}}$/    metadata: {labels: {app: burst}, annotations: {cluster-autoscaler.kubernetes.io\/safe-to-evict: "false"}}/' \
 		-e 's/--replicas=0 >\/dev\/null$/--replicas=1 >\/dev\/null/' \
-		-e '/^echo .# no replicas/,$ { s/^until_state 0 0 0$/sleep 300/; /^k delete deploy burst/d }'
+		-e '/^echo .# no replicas/,$ { s/^until_state 0 0 0$/until_state 1 1 0; sleep 90/; /^k delete deploy burst/d }'
 	run
 	expect 'fake nodes: 1, running: 1, pending: 0'
 }
