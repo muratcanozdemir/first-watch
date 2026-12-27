@@ -1,0 +1,16 @@
+# while the Pod exists
+order 17 failed: disk full
+it has events
+
+# the Pod is deleted
+kubectl logs: NotFound
+
+# the node of a second Pod is gone
+kubectl logs: failed
+
+# some minutes later
+events of the first Pod: 0
+
+# what was copied off the nodes
+first: order 17 failed: disk full
+second: order 17 failed: disk full
