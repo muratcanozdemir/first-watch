@@ -12,4 +12,5 @@
 - [Node autoscaling](scaling.md)
 - [Losing a zone](zones.md)
 - [Upgrades](upgrades.md)
+- [Who may use the cluster](access.md)
 - [Final watch](final.md)
