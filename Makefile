@@ -11,6 +11,7 @@ EXPERIMENTS_scaling = scaling
 EXPERIMENTS_zones = zones lose_zone
 EXPERIMENTS_upgrades = upgrade
 EXPERIMENTS_access = access
+EXPERIMENTS_preemption = preemption
 EXPERIMENTS_final = final
 EXPERIMENTS_addresses = addresses
 EXPERIMENTS_cilium = addresses_cilium
