@@ -28,3 +28,5 @@ jobs:
       - run: make test
       - run: shellcheck -s sh -S error $(git ls-files '*.sh')
       - run: make up check V=${{ matrix.variant }}
+      # The chapter's "Change one thing", each on a fresh cluster.
+      - run: make down && make up exercise V=${{ matrix.variant }}

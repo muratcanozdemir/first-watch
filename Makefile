@@ -1,4 +1,4 @@
-.PHONY: help up down outputs check test links assets site book
+.PHONY: help up down outputs check exercise test links assets site book
 
 # Each variant is a cluster of its own (ship/V.yaml). One exists at a time.
 V = ship
@@ -36,6 +36,9 @@ outputs: ## run V's experiments and rewrite their saved output (needs `make up`)
 
 check: outputs ## fail if any output differs from what is committed
 	git diff --exit-code -- k8s/out
+
+exercise: ## make V's "Change one thing" and check the outcome (needs a fresh `make up`)
+	sh tools/exercises.sh $(V)
 
 test: ## the models, the demos' code, includes and links
 	python3 -m unittest discover -t . -s tests
