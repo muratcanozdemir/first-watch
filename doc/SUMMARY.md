@@ -13,6 +13,7 @@
 - [Storage and zones](storage.md)
 - [More Pods](more_pods.md)
 - [Node autoscaling](scaling.md)
+- [What a node keeps](node_reserve.md)
 - [Losing a zone](zones.md)
 - [Upgrades](upgrades.md)
 - [Who may use the cluster](access.md)
