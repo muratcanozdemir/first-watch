@@ -16,6 +16,7 @@ Start from what you see. Each link goes to the steps in that chapter.
 | Replacement Pods stay `Pending` after a zone is lost | [Losing a zone](zones.md#diagnosing) |
 | An upgrade or a node drain does not finish | [Upgrades](upgrades.md#diagnosing) |
 | `Unauthorized` or `Forbidden` from `kubectl` | [Who may use the cluster](access.md#diagnosing) |
+| Pods vanish with a node, and work is left half done | [A node taken away](preemption.md#diagnosing) |
 | Something is broken and you do not yet know what kind | [Final watch](final.md#diagnosing) |
 
 For what happens inside a container or a node, such as `CrashLoopBackOff` or
