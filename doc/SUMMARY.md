@@ -13,4 +13,5 @@
 - [Losing a zone](zones.md)
 - [Upgrades](upgrades.md)
 - [Who may use the cluster](access.md)
+- [A node taken away](preemption.md)
 - [Final watch](final.md)

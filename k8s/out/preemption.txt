@@ -1,0 +1,14 @@
+# a budget that wants both replicas
+healthy: 2 of the 2 wanted
+Cannot evict pod as it would violate the pod's disruption budget.
+the notice runs out, and the node is gone
+healthy: 1 of the 2 wanted
+
+# ten seconds of notice, 5 seconds of work
+working
+told to stop
+finished its work
+
+# ten seconds of notice, 30 seconds of work
+working
+told to stop
