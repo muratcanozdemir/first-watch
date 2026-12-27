@@ -1,6 +1,6 @@
 # Final watch
 
-Four things are broken in one cluster. Find each cause from the cluster's own
+Eight things are broken in one cluster. Find each cause from the cluster's own
 evidence before you open its answer.
 
 `make up V=final && make outputs V=final` breaks them and leaves them broken.
@@ -62,6 +62,44 @@ strings, not your memory of them.
 
 </details>
 
+<details>
+<summary>5. The node</summary>
+
+`billing` has one replica and a budget that wants one, so no eviction is ever
+allowed. `kubectl get pdb` shows `ALLOWED DISRUPTIONS` 0
+([chapter 9](upgrades.md)). More replicas, or a budget with room.
+
+</details>
+
+<details>
+<summary>6. Search</summary>
+
+The spread rule counts the control plane as a place a Pod could go, although its
+taint keeps every one of these Pods off it. With none there, no worker may take a
+second. `nodeTaintsPolicy: Honor` leaves it out of the count
+([chapter 8](zones.md)).
+
+</details>
+
+<details>
+<summary>7. The till</summary>
+
+The policy on `stock` lets in Pods labelled `app=checkout`, and the till is
+`app=till`. A time-out, not a refusal, is the sign
+([chapter 12](policy.md)).
+
+</details>
+
+<details>
+<summary>8. The auditor</summary>
+
+The RoleBinding names the service account `auditor` in the namespace `default`.
+The Pod's is in `first-watch`. `kubectl auth can-i list pods
+--as=system:serviceaccount:first-watch:auditor -n first-watch` says `no`
+([chapter 10](access.md)).
+
+</details>
+
 ## On the clouds
 
 **Mixed.** All four happen on a managed cluster in much the same way. What a
@@ -78,9 +116,9 @@ long, and whether you may read it.
 
 ## Change one thing
 
-Fix the four faults, one at a time, with `kubectl`. Before each fix, predict
+Fix the eight faults, one at a time, with `kubectl`. Before each fix, predict
 whether Kubernetes will let you change the object as it is, or make you replace
-it. Check each with `kubectl`, not with `make outputs`, which breaks all four
+it. Check each with `kubectl`, not with `make outputs`, which breaks all of them
 again. For the caller, ask the exchange:
 
 ```sh
