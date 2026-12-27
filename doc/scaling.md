@@ -31,6 +31,27 @@ nothing at all. At the group's maximum the Pods stay `Pending`, and the event
 says which limit was hit. Scale-down waits a while before it removes a node that
 is no longer needed; here that wait is cut to a minute.
 
+## Try it
+
+A model of one rule: identical Pods, one group, CPU only. `daemons` is what
+DaemonSets request on every node; here `kindnet` asks for 100 millicores.
+
+```python,demo
+from scaling import scale
+
+replicas = 9       # 0..30
+request = 1500     # 100..5000
+node_cpu = 4000    # 1000..16000
+max_nodes = 3      # 1..10
+daemons = 100      # 0..1000
+
+nodes, running, pending = scale(replicas, request, node_cpu, max_nodes, daemons)
+print(f"nodes: {nodes}, running: {running}, pending: {pending}")
+```
+
+In the demo, set `request = 2000`. Two such Pods are 4000 millicores, the size of
+a node, but the DaemonSet's share leaves room for only one.
+
 ## On the clouds
 
 **Real** autoscaler and scheduler; **Imitated** nodes. Nothing boots, so a node

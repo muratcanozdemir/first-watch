@@ -29,7 +29,13 @@ jobs:
           tar -xzf mdbook.tar.gz -C "$RUNNER_TEMP/bin" mdbook
           rm mdbook.tar.gz
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-      - run: mdbook build
+      - run: make site
+      - name: Click through the demos in a browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/e2e" --no-audit --no-fund playwright-core@1.66.1
+          python -I -m http.server 8765 --bind 127.0.0.1 --directory book >/dev/null 2>&1 &
+          sleep 2
+          PLAYWRIGHT="$RUNNER_TEMP/e2e/node_modules/playwright-core" node tools/demo_test.mjs http://127.0.0.1:8765
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

@@ -4,4 +4,6 @@ src = "doc"
 language = "en"
 
 [output.html]
+additional-js = ["doc/demo/demo.js"]
+additional-css = ["doc/demo/demo.css"]
 git-repository-url = "https://github.com/muratcanozdemir/first-watch"
