@@ -17,7 +17,8 @@ No cloud account is needed. Each cloud difference is labelled:
 make up        # cluster for variant V (default ship) and a local registry (Docker, kind, kubectl, Helm)
 make outputs   # run that variant's experiments and rewrite their saved output
 make check     # the same, and fail if any output changed
-make test      # the models, the demos' code, includes and links
+make test      # the models, the demos' code, includes and the list of pages
+make links     # every external link still answers (needs the network)
 make site      # build the book with its demos (needs mdBook)
 make down      # remove the cluster and the registry
 ```
