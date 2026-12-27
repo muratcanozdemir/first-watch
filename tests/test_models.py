@@ -1,0 +1,54 @@
+"""Each model agrees with the output that the cluster printed."""
+
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from addresses import node_blocks, per_block, per_eks_node  # noqa: E402
+from scaling import scale  # noqa: E402
+from spread import lose, why  # noqa: E402
+
+
+def saved(name):
+    return (ROOT / "k8s" / "out" / f"{name}.txt").read_text()
+
+
+class AddressesTest(unittest.TestCase):
+    def test_a_block_of_sixteen(self):
+        for plugin, name in (("kindnet", "addresses"), ("cilium", "addresses_cilium")):
+            running = int(re.search(r"(\d+) Running", saved(name))[1])
+            self.assertEqual(per_block(28, plugin), running, plugin)
+
+    def test_clouds(self):
+        self.assertEqual(per_eks_node(3, 10), 29)
+        self.assertEqual(node_blocks(16, 24), 256)
+        self.assertEqual(node_blocks(24, 16), 0)
+
+
+class SpreadTest(unittest.TestCase):
+    def test_the_replacement_is_held_back(self):
+        running, pending = lose(3)
+        self.assertEqual((sum(running.values()), pending), (2, 1))
+        self.assertIn(why(pending), saved("lose_zone"))
+
+    def test_rules_that_let_it_start(self):
+        for rule in ({"honor_taints": True}, {"schedule_anyway": True}, {"max_skew": 2}):
+            self.assertEqual(lose(3, **rule)[1], 0, rule)
+
+
+class ScalingTest(unittest.TestCase):
+    def test_the_saved_steps(self):
+        printed = re.findall(r"fake nodes: (\d+), running: (\d+), pending: (\d+)", saved("scaling"))
+        for replicas, expected in zip((3, 9, 0), printed, strict=True):
+            self.assertEqual(scale(replicas, 1500, 4000, 3, 100), tuple(map(int, expected)))
+
+    def test_a_pod_larger_than_a_node_adds_none(self):
+        self.assertEqual(scale(2, 5000, 4000, 3), (0, 0, 2))
+
+
+if __name__ == "__main__":
+    unittest.main()

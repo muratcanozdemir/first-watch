@@ -1,4 +1,4 @@
-.PHONY: help up down outputs check test book
+.PHONY: help up down outputs check test assets site book
 
 # Each variant is a cluster of its own (ship/V.yaml). One exists at a time.
 V = ship
@@ -33,8 +33,14 @@ outputs: ## run V's experiments and rewrite their saved output (needs `make up`)
 check: outputs ## fail if any output differs from what is committed
 	git diff --exit-code -- k8s/out
 
-test: ## includes and links
+test: ## the models, the demos' code, includes and links
 	python3 -m unittest discover -t . -s tests
 
-book: ## preview the book (needs mdBook)
+assets: ## fetch what the in-browser demos run on
+	sh tools/fetch.sh
+
+site: assets ## build the book, with its demos, into book/
+	mdbook build
+
+book: assets ## preview the book (needs mdBook)
 	mdbook serve --open

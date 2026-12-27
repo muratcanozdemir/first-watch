@@ -40,6 +40,31 @@ own router interface and one for its health checks. The error is worded by the
 plugin, so search for the meaning and not for one message. No `iptables` rules
 for Services are left, and the Service is still served, by eBPF programs.
 
+## Try it
+
+A model of the arithmetic, not of the plugins. It gives the counts above for a
+/28, and the clouds' limits for the numbers you choose.
+
+```python,demo
+from addresses import node_blocks, per_block, per_eks_node
+
+replicas = 20     # 1..60
+mask = 28         # 24..30
+interfaces = 3    # 1..15
+addresses = 10    # 2..50
+range_mask = 16   # 14..22
+
+for plugin in ("kindnet", "cilium"):
+    running = min(replicas, per_block(mask, plugin))
+    print(f"/{mask} with {plugin}: {running} running, {replicas - running} without an address")
+
+print(f"EKS, {interfaces} interfaces of {addresses}: {per_eks_node(interfaces, addresses)} Pods on a node")
+print(f"a /{range_mask} Pod range in /24 blocks: {node_blocks(range_mask, 24)} nodes")
+```
+
+In the demo, set `range_mask = 22`. The cluster stops at four nodes, however
+few Pods each one holds.
+
 ## On the clouds
 
 | | EKS | GKE | AKS with Azure CNI Overlay |

@@ -17,9 +17,14 @@ No cloud account is needed. Each cloud difference is labelled:
 make up        # cluster for variant V (default ship) and a local registry (Docker, kind, kubectl, Helm)
 make outputs   # run that variant's experiments and rewrite their saved output
 make check     # the same, and fail if any output changed
-make test      # the book's includes and links
+make test      # the models, the demos' code, includes and links
+make site      # build the book with its demos (needs mdBook)
 make down      # remove the cluster and the registry
 ```
+
+Blocks marked "Try it" run in the browser with
+[Pyodide](https://github.com/pyodide/pyodide) (MPL-2.0), which `make site`
+downloads; nothing of it is committed.
 
 Code is [MIT](LICENSE); the text in
 `doc/` is [CC BY 4.0](LICENSE-docs).

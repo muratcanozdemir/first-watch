@@ -42,6 +42,31 @@ spread rule says that the zones may differ by one Pod at most, and the dead zone
 still counts, with none. A rule written to survive the loss of a zone is what
 holds the replacement back.
 
+## Try it
+
+A model of the spread rule alone, with one worker in each zone. Zone `b` is lost.
+
+```python,demo
+from spread import lose, why
+
+replicas = 3          # 1..12
+max_skew = 1          # 1..5
+honor_taints = 0      # 0..1
+schedule_anyway = 0   # 0..1
+
+running, pending = lose(replicas, "b", max_skew=max_skew,
+                        honor_taints=bool(honor_taints),
+                        schedule_anyway=bool(schedule_anyway))
+print("running:", running)
+print("pending:", pending)
+print(why(pending))
+```
+
+In the demo, set `replicas = 9`. All three replacements stay `Pending`: zones `a`
+and `c` already have three Pods each, and may not go further ahead of the empty
+zone. Where two zones could take a Pod, the model picks the first; the scheduler
+may pick either.
+
 ## On the clouds
 
 **Imitated.** A frozen container stands for a lost zone, and `netem` for the

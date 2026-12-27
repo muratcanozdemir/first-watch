@@ -36,6 +36,33 @@ The last three lines matter most. The token is bound to its Pod, and the cluster
 stops accepting it once the Pod is gone. Something that only checks the
 signature cannot know that, and accepts it until it expires.
 
+## Try it
+
+The same exchange, here in the page. The token is signed with a toy key, so you
+can change what it says. `age` is how many seconds ago it was made.
+
+```python,demo
+from signer import JWKS, edit, sign
+from sts import exchange
+
+age = 60        # 0..7200
+
+issuer = "https://kubernetes.default.svc.cluster.local"
+audience = "sts.first-watch.example"
+subject = "system:serviceaccount:first-watch:reader"
+
+claims = {"iss": issuer, "aud": [audience], "sub": subject, "exp": 3600}
+token = sign(claims)
+# Change the claims after signing:
+# token = edit(token, {**claims, "sub": "system:serviceaccount:kube-system:reader"})
+
+print(exchange(token, JWKS, issuer, audience, subject, now=age))
+```
+
+In the demo, set `age = 3600`: the token has expired. Then remove the `#` before
+`token = edit`. The answer is now `bad signature`, not `subject`: nothing a token
+says is read before its signature holds.
+
 ## On the clouds
 
 **Real** token and signature; **Imitated** exchange. No cloud permissions are

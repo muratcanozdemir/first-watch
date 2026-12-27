@@ -1,3 +1,5 @@
 .kubeconfig
 book/
+doc/demo/vendor/
+doc/demo/py/
 __pycache__/
