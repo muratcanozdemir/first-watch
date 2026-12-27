@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [ship, images, addresses, cilium, traffic, identity, storage, scaling, zones, upgrades, access, preemption, policy, evidence, final, names]
+        variant: [ship, images, addresses, cilium, traffic, identity, storage, scaling, zones, upgrades, access, preemption, policy, evidence, final, names, hpa]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

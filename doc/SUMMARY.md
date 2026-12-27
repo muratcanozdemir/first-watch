@@ -10,6 +10,7 @@
 - [Names](names.md)
 - [Workload identity](identity.md)
 - [Storage and zones](storage.md)
+- [More Pods](more_pods.md)
 - [Node autoscaling](scaling.md)
 - [Losing a zone](zones.md)
 - [Upgrades](upgrades.md)

@@ -157,10 +157,16 @@ names() {
 	grep -A2 -xF '# api.shop.example: resolved' "$work/out" | grep -qxF '  queries: 2'
 	grep -A3 -xF '# app.first-watch: resolved' "$work/out" | grep -qxF '  queries: 4'
 }
+more_pods() {
+	change hpa -e 's/averageUtilization: 50/averageUtilization: 70/' -e 's/^until_replicas 4$/until_replicas 3/'
+	run
+	expect 'replicas: 3'
+}
 
 case $1 in
 addresses) pod_addresses ;;
 cilium) echo 'no exercise of its own' ;;
+hpa) more_pods ;;
 *) "$1" ;;
 esac
 echo "exercise $1: as the chapter says"

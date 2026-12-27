@@ -16,6 +16,7 @@ EXPERIMENTS_policy = policy
 EXPERIMENTS_evidence = evidence
 EXPERIMENTS_final = final
 EXPERIMENTS_names = names
+EXPERIMENTS_hpa = hpa
 EXPERIMENTS_addresses = addresses
 EXPERIMENTS_cilium = addresses_cilium
 export KUBECONFIG = $(CURDIR)/.kubeconfig

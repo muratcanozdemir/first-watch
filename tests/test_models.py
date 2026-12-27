@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from addresses import node_blocks, per_block, per_eks_node  # noqa: E402
+from hpa import replicas_wanted, settled, simulate  # noqa: E402
 from names import lookup, searches  # noqa: E402
 from scaling import scale  # noqa: E402
 from spread import lose, why  # noqa: E402
@@ -28,6 +29,22 @@ class AddressesTest(unittest.TestCase):
         self.assertEqual(per_eks_node(3, 10), 29)
         self.assertEqual(node_blocks(16, 24), 256)
         self.assertEqual(node_blocks(24, 16), 0)
+
+
+class HpaTest(unittest.TestCase):
+    def test_the_saved_steps(self):
+        printed = [int(n) for n in re.findall(r"^replicas: (\d+)$", saved("hpa"), re.M)]
+        # The third number is the count held while nothing could be measured.
+        self.assertEqual(printed, [settled(350), settled(900), settled(900), settled(0)])
+
+    def test_the_exercise(self):
+        self.assertEqual(settled(350, percent=70), 3)
+
+    def test_a_limit_hides_demand(self):
+        self.assertEqual([row[2] for row in simulate(lambda _: 350, 1)][:3], [1, 2, 4])
+
+    def test_pods_that_are_starting_damp_the_next_step(self):
+        self.assertEqual(replicas_wanted(2, 1, 200, 100), 2)
 
 
 class NamesTest(unittest.TestCase):
