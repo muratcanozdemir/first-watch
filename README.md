@@ -13,7 +13,7 @@ No cloud account is needed. Each cloud difference is labelled:
 
 ```sh
 # V is one of: ship images addresses cilium traffic identity storage scaling
-#              zones upgrades final (one cluster exists at a time: make down first)
+#              zones upgrades access final (one cluster exists at a time: make down first)
 make up        # cluster for variant V (default ship) and a local registry (Docker, kind, kubectl, Helm)
 make outputs   # run that variant's experiments and rewrite their saved output
 make check     # the same, and fail if any output changed

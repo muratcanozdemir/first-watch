@@ -1,0 +1,20 @@
+# who you are, and why you may do anything
+kubernetes-admin in ["kubeadm:cluster-admins","system:authenticated"]
+Group kubeadm:cluster-admins is bound to cluster-admin
+
+# alice is known, and may do nothing
+alice in ["developers","system:authenticated"]
+get pods: Forbidden
+
+# her group may view one namespace
+get pods: allowed
+get secrets: Forbidden
+delete pod -l app=app: Forbidden
+get pods --all-namespaces: Forbidden
+
+# the binding is removed; her certificate still works
+alice in ["developers","system:authenticated"]
+get pods: Forbidden
+
+# the same names, signed by someone else
+get pods: Unauthorized
