@@ -7,6 +7,7 @@
 - [Images](images.md)
 - [Pod addresses](pod_addresses.md)
 - [Traffic in](traffic.md)
+- [Names](names.md)
 - [Workload identity](identity.md)
 - [Storage and zones](storage.md)
 - [Node autoscaling](scaling.md)

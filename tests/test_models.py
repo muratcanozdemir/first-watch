@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from addresses import node_blocks, per_block, per_eks_node  # noqa: E402
+from names import lookup, searches  # noqa: E402
 from scaling import scale  # noqa: E402
 from spread import lose, why  # noqa: E402
 
@@ -27,6 +28,17 @@ class AddressesTest(unittest.TestCase):
         self.assertEqual(per_eks_node(3, 10), 29)
         self.assertEqual(node_blocks(16, 24), 256)
         self.assertEqual(node_blocks(24, 16), 0)
+
+
+class NamesTest(unittest.TestCase):
+    def test_the_saved_lookups(self):
+        exists = {"app.first-watch.svc.cluster.local", "api.shop.example"}
+        blocks = dict(re.findall(r"^# (\S+): resolved\n((?:  .*\n)+)", saved("names"), re.M))
+        self.assertEqual(len(blocks), 4)
+        for name, block in blocks.items():
+            asked = lookup(name, exists, searches("first-watch"))
+            self.assertEqual(asked, re.findall(r"^  (\S+) +A=", block, re.M), name)
+            self.assertIn(f"queries: {2 * len(asked)}\n", block)
 
 
 class SpreadTest(unittest.TestCase):

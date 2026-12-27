@@ -1,0 +1,27 @@
+# the client's /etc/resolv.conf, without the server's address
+search first-watch.svc.cluster.local svc.cluster.local cluster.local
+options ndots:5
+
+# app: resolved
+  app.first-watch.svc.cluster.local                A=NOERROR AAAA=NOERROR
+  queries: 2
+
+# app.first-watch: resolved
+  app.first-watch.first-watch.svc.cluster.local    A=NXDOMAIN AAAA=NXDOMAIN
+  app.first-watch.svc.cluster.local                A=NOERROR AAAA=NOERROR
+  queries: 4
+
+# api.shop.example: resolved
+  api.shop.example.first-watch.svc.cluster.local   A=NXDOMAIN AAAA=NXDOMAIN
+  api.shop.example.svc.cluster.local               A=NXDOMAIN AAAA=NXDOMAIN
+  api.shop.example.cluster.local                   A=NXDOMAIN AAAA=NXDOMAIN
+  api.shop.example                                 A=NOERROR AAAA=NOERROR
+  queries: 8
+
+# api.shop.example.: resolved
+  api.shop.example                                 A=NOERROR AAAA=NOERROR
+  queries: 2
+
+# CoreDNS has no Pods
+by name: Temporary failure in name resolution
+by address: answered
