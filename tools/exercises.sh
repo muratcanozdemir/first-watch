@@ -173,12 +173,20 @@ node_reserve() {
 	expect 'quiet: Evicted'
 	expect 'greedy: Running'
 }
+webhooks() {
+	change webhook 's/values: \[first-watch, doorman\]/values: [first-watch]/'
+	run
+	# Its Pod comes back, and new Pods are approved again.
+	grep -A2 -xF '# its Pod is lost' "$work/out" | grep -qxF 'doorman: 1 ready'
+	grep -A2 -xF '# its Pod is lost' "$work/out" | grep -qxF 'plain Pod: created'
+}
 
 case $1 in
 addresses) pod_addresses ;;
 cilium) echo 'no exercise of its own' ;;
 hpa) more_pods ;;
 reserve) node_reserve ;;
+webhook) webhooks ;;
 *) "$1" ;;
 esac
 echo "exercise $1: as the chapter says"
