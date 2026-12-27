@@ -1,0 +1,18 @@
+# a policy that lets nobody reach the app, with enforcement off
+stored: nobody
+stranger, by name: answered
+
+# the same policy, enforced
+stranger, by name: timed out
+friend, by name: timed out
+
+# a second policy adds what friend may do
+friend, by name: answered
+stranger, by name: timed out
+
+# friend may now send to the app and nowhere else
+friend, by address: answered
+friend, by name: name not resolved
+
+# and to the cluster DNS
+friend, by name: answered
