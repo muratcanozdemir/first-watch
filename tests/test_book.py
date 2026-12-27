@@ -40,6 +40,13 @@ class BookTest(unittest.TestCase):
                 with self.subTest(page=name):
                     self.assertIn(f"({name}#diagnosing)", PAGES["symptoms.md"])
 
+    def test_every_exercise_is_run(self):
+        script = (ROOT / "tools" / "exercises.sh").read_text()
+        for name, text in PAGES.items():
+            if "\n## Change one thing\n" in text:
+                with self.subTest(page=name):
+                    self.assertIn(f"\n{name.removesuffix('.md')}() {{\n", script)
+
     def test_summary_lists_every_page(self):
         listed = set(re.findall(r"\]\(([^)]+\.md)\)", PAGES["SUMMARY.md"]))
         self.assertEqual(listed, set(PAGES) - {"SUMMARY.md"})

@@ -1,7 +1,8 @@
 #!/bin/sh
 # A cluster and a registry on 127.0.0.1:5001. Usage: ship/up.sh VARIANT, where
 # ship/VARIANT.yaml is the kind config and ship/VARIANT.sh, if there is one, runs
-# before the nodes are expected to be Ready. The registry wiring
+# before the nodes are expected to be Ready. CONFIG names another kind config,
+# which one exercise uses. The registry wiring
 # follows https://kind.sigs.k8s.io/docs/user/local-registry/ (Apache-2.0).
 set -eu
 cd "$(dirname "$0")/.."
@@ -12,7 +13,7 @@ variant=$1
 docker inspect first-watch-registry >/dev/null 2>&1 ||
 	docker run -d -p 127.0.0.1:5001:5000 --name first-watch-registry registry:3 >/dev/null
 docker start first-watch-registry >/dev/null
-kind create cluster --name first-watch --wait "$wait" --config "ship/$variant.yaml"
+kind create cluster --name first-watch --wait "$wait" --config "${CONFIG:-ship/$variant.yaml}"
 # "localhost" inside a node is the node itself, so point it at the registry.
 for node in $(kind get nodes --name first-watch); do
 	docker exec "$node" mkdir -p /etc/containerd/certs.d/localhost:5001
