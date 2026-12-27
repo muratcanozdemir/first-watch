@@ -34,6 +34,12 @@ class BookTest(unittest.TestCase):
             with self.subTest(output=out.name):
                 self.assertIn(f"{{{{#include ../k8s/out/{out.name}}}}}", book)
 
+    def test_symptom_index_covers_every_chapter(self):
+        for name, text in PAGES.items():
+            if "\n## Diagnosing\n" in text:
+                with self.subTest(page=name):
+                    self.assertIn(f"({name}#diagnosing)", PAGES["symptoms.md"])
+
     def test_summary_lists_every_page(self):
         listed = set(re.findall(r"\]\(([^)]+\.md)\)", PAGES["SUMMARY.md"]))
         self.assertEqual(listed, set(PAGES) - {"SUMMARY.md"})

@@ -1,6 +1,7 @@
 # Summary
 
 [Before you start](introduction.md)
+[Symptom index](symptoms.md)
 
 - [The ship](ship.md)
 - [Images](images.md)
