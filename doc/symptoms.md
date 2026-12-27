@@ -12,6 +12,7 @@ Start from what you see. Each link goes to the steps in that chapter.
 | A name does not resolve, or lookups are slow | [Names](names.md#diagnosing) |
 | "Access denied" from a cloud service | [Workload identity](identity.md#diagnosing) |
 | `volume node affinity conflict` | [Storage and zones](storage.md#diagnosing) |
+| The replica count does not follow the load | [More Pods](more_pods.md#diagnosing) |
 | Pods are `Pending` and no node is added | [Node autoscaling](scaling.md#diagnosing) |
 | Some requests fail while nodes of one zone are not ready | [Losing a zone](zones.md#diagnosing) |
 | Replacement Pods stay `Pending` after a zone is lost | [Losing a zone](zones.md#diagnosing) |

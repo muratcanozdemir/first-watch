@@ -39,6 +39,6 @@ for (const file of pages) {
   check(page.url() === url, `${file}: arrow keys in the editor do not turn the page`);
   await page.close();
 }
-check(pages.length === 5, `${pages.length} pages with demos`);
+check(pages.length === 6, `${pages.length} pages with demos`);
 await browser.close();
 process.exit(failures ? 1 : 0);

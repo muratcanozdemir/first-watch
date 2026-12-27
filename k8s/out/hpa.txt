@@ -1,0 +1,13 @@
+# 350 millicores of work; each Pod asks for 200 and should be half busy
+replicas: 4
+
+# 900 millicores of work; at most 6 Pods
+replicas: 6
+ScalingLimited: TooManyReplicas
+
+# no work, but metrics-server is gone
+replicas: 6
+ScalingActive: FailedGetResourceMetric
+
+# metrics-server is back
+replicas: 1
