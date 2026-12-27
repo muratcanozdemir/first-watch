@@ -11,3 +11,16 @@ report: ImagePullBackOff
 
 # 4. The caller is refused by the cloud.
 refused: audience
+
+# 5. A node cannot be emptied.
+Cannot evict pod as it would violate the pod's disruption budget.
+
+# 6. Search is a replica short, on nodes with room.
+Pending: 1
+Running: 2
+
+# 7. The till cannot reach the stock.
+timed out
+
+# 8. The auditor may not look.
+403 Forbidden
