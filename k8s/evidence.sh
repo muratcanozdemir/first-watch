@@ -62,12 +62,15 @@ spec:
         - python3
         - -c
         - |
-          import glob, time, urllib.request as u
-          sent = {}
+          import glob, os, time, urllib.request as u
+          sent, started = {}, time.time()
           while True:
               for name in ("first", "second"):
                   for path in glob.glob(f"/var/log/containers/{name}_first-watch_*.log"):
                       try:
+                          # A Pod of the same name, from an earlier run.
+                          if os.path.getmtime(path) < started:
+                              continue
                           with open(path, "rb") as log:
                               log.seek(sent.get(path, 0))
                               for line in log:
