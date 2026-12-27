@@ -162,6 +162,11 @@ more_pods() {
 	run
 	expect 'replicas: 3'
 }
+egress() {
+	change egress 's/connect held 8080)/connect held 8080,8083)/'
+	run
+	expect '30 connections, held open:        20 of 30 answered'
+}
 
 case $1 in
 addresses) pod_addresses ;;

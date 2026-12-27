@@ -1,0 +1,11 @@
+# one server, called from two nodes
+client-1: the server saw the address of first-watch-worker
+client-2: the server saw the address of first-watch-worker2
+
+# first-watch-worker now has 10 ports for this server
+30 connections, held open:        10 of 30 answered
+30 connections, one at a time:    30 of 30 answered
+30 requests on one connection:    30 of 30 answered
+
+# the other node has its own ports
+client-2: the server saw the address of first-watch-worker2

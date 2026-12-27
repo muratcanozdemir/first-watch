@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from addresses import node_blocks, per_block, per_eks_node  # noqa: E402
 from hpa import replicas_wanted, settled, simulate  # noqa: E402
 from names import lookup, searches  # noqa: E402
+from nat import run  # noqa: E402
 from scaling import scale  # noqa: E402
 from spread import lose, why  # noqa: E402
 
@@ -45,6 +46,18 @@ class HpaTest(unittest.TestCase):
 
     def test_pods_that_are_starting_damp_the_next_step(self):
         self.assertEqual(replicas_wanted(2, 1, 200, 100), 2)
+
+
+class NatTest(unittest.TestCase):
+    def test_the_saved_counts(self):
+        counts = dict(re.findall(r"^30 (.+?):\s+(\d+) of 30 answered$", saved("egress"), re.M))
+        self.assertEqual(run(30, 10, seconds=1)[1], int(counts["connections, held open"]))
+        # This kernel takes a finished connection's port back: no hold.
+        self.assertEqual(run(1, 10, hold=0, lasts=0, seconds=30)[1], int(counts["connections, one at a time"]))
+
+    def test_a_held_port_runs_out(self):
+        self.assertEqual(run(50, 1024, nodes=3, hold=0)[2], 0)
+        self.assertGreater(run(50, 1024, nodes=3, hold=120)[2], 0)
 
 
 class NamesTest(unittest.TestCase):
