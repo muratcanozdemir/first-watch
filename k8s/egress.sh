@@ -55,14 +55,16 @@ seen() {
 	fi
 }
 # connect HOW PORT[,PORT]: 30 requests from client-1, to each port in turn. HOW is held (30 connections, all
-# left open), closed (30, one after another) or reused (one connection).
+# left open), closed (30, one after another) or reused (one connection). A closed
+# connection's port may not be free at once, so those wait long enough to retry.
 connect() {
 	k exec client-1 -- python3 -c '
 import http.client, sys
 how, host, ports = sys.argv[1], sys.argv[2], sys.argv[3].split(",")
 answered, held, one = 0, [], None
+wait = 5 if how == "closed" else 1
 for i in range(30):
-    c = one or http.client.HTTPConnection(host, int(ports[i % len(ports)]), timeout=1)
+    c = one or http.client.HTTPConnection(host, int(ports[i % len(ports)]), timeout=wait)
     try:
         c.request("GET", "/")
         c.getresponse().read()

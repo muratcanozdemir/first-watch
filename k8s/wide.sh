@@ -40,6 +40,11 @@ spec:
 YAML
 k rollout status deploy/wide --timeout=180s >/dev/null
 k wait pod/client --for=condition=Ready --timeout=120s >/dev/null
+ready() { k get endpointslices -l kubernetes.io/service-name=wide -o jsonpath='{range .items[*].endpoints[?(@.conditions.ready==true)]}{.nodeName}{"\n"}{end}' | wc -l; }
+# The endpoints can lag behind the rollout.
+tries=0
+until [ "$(ready)" = 3 ]; do tries=$((tries + 1)); [ "$tries" -lt 60 ] || exit 1; sleep 1; done
+sleep 5
 nodes=$(kubectl get nodes -o jsonpath='{range .items[*]}{.metadata.name}={.metadata.labels.topology\.kubernetes\.io/zone} {end}')
 # ask N: send N requests, one connection each, and print who answered each.
 url=http://$(k get svc wide -o jsonpath='{.spec.clusterIP}')

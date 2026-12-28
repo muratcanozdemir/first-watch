@@ -10,11 +10,6 @@ trap 'exit 1' INT TERM
 cleanup
 kubectl wait node --all --for=condition=Ready --timeout=180s >/dev/null
 . ./wide.sh
-ready() { k get endpointslices -l kubernetes.io/service-name=wide -o jsonpath='{range .items[*].endpoints[?(@.conditions.ready==true)]}{.nodeName}{"\n"}{end}' | wc -l; }
-# The endpoints can lag behind the rollout.
-tries=0
-until [ "$(ready)" = 3 ]; do tries=$((tries + 1)); [ "$tries" -lt 60 ] || exit 1; sleep 1; done
-sleep 5
 echo "before: $(ready) ready endpoints"
 docker pause first-watch-worker2 >/dev/null
 echo
