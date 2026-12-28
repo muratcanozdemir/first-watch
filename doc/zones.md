@@ -81,7 +81,7 @@ balancer nodes with it.
 `ScheduleAnyway` in place of `DoNotSchedule`, or `nodeTaintsPolicy: Honor`,
 changes what the spread rule does in an outage. Choose before one happens. A
 single-zone disk in the lost zone does not move at all
-([chapter 6](storage.md)). On AKS, a zone-resilient control plane does not make
+([chapter 8](storage.md)). On AKS, a zone-resilient control plane does not make
 your nodes so: enable zones on each node pool.
 
 Sources: [EKS architecture](https://docs.aws.amazon.com/eks/latest/userguide/eks-architecture.html),
