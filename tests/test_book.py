@@ -47,6 +47,14 @@ class BookTest(unittest.TestCase):
                 with self.subTest(page=name):
                     self.assertIn(f"\n{name.removesuffix('.md')}() {{\n", script)
 
+    def test_chapter_numbers_match_the_summary(self):
+        # Prefix pages are not list items, so mdBook does not number them.
+        chapters = re.findall(r"^- \[.+?\]\(([^)]+\.md)\)", PAGES["SUMMARY.md"], re.M)
+        for name, text in PAGES.items():
+            for number, page in re.findall(r"\[[Cc]hapter\s+(\d+)\]\(([^)#]+\.md)", text):
+                with self.subTest(page=name, link=page):
+                    self.assertEqual(int(number), chapters.index(page) + 1)
+
     def test_summary_lists_every_page(self):
         listed = set(re.findall(r"\]\(([^)]+\.md)\)", PAGES["SUMMARY.md"]))
         self.assertEqual(listed, set(PAGES) - {"SUMMARY.md"})

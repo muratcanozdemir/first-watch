@@ -41,7 +41,7 @@ Service, or shown the fault at once.
 
 Its volume exists only in zone `a`, and the Pod insists on zone `b`. `kubectl
 describe pod ledger` names the volume's node affinity
-([chapter 6](storage.md)).
+([chapter 8](storage.md)).
 
 </details>
 
@@ -57,7 +57,7 @@ login says ([chapter 2](images.md)).
 <summary>4. The caller</summary>
 
 The token was made for `sts.first-watch.test`, and the exchange expects
-`sts.first-watch.example` ([chapter 5](identity.md)). One word apart: compare the
+`sts.first-watch.example` ([chapter 7](identity.md)). One word apart: compare the
 strings, not your memory of them.
 
 </details>
@@ -67,7 +67,7 @@ strings, not your memory of them.
 
 `billing` has one replica and a budget that wants one, so no eviction is ever
 allowed. `kubectl get pdb` shows `ALLOWED DISRUPTIONS` 0
-([chapter 9](upgrades.md)). More replicas, or a budget with room.
+([chapter 13](upgrades.md)). More replicas, or a budget with room.
 
 </details>
 
@@ -77,7 +77,7 @@ allowed. `kubectl get pdb` shows `ALLOWED DISRUPTIONS` 0
 The spread rule counts the control plane as a place a Pod could go, although its
 taint keeps every one of these Pods off it. With none there, no worker may take a
 second. `nodeTaintsPolicy: Honor` leaves it out of the count
-([chapter 8](zones.md)).
+([chapter 12](zones.md)).
 
 </details>
 
@@ -86,7 +86,7 @@ second. `nodeTaintsPolicy: Honor` leaves it out of the count
 
 The policy on `stock` lets in Pods labelled `app=checkout`, and the till is
 `app=till`. A time-out, not a refusal, is the sign
-([chapter 12](policy.md)).
+([chapter 16](policy.md)).
 
 </details>
 
@@ -96,15 +96,16 @@ The policy on `stock` lets in Pods labelled `app=checkout`, and the till is
 The RoleBinding names the service account `auditor` in the namespace `default`.
 The Pod's is in `first-watch`. `kubectl auth can-i list pods
 --as=system:serviceaccount:first-watch:auditor -n first-watch` says `no`
-([chapter 10](access.md)).
+([chapter 14](access.md)).
 
 </details>
 
 ## On the clouds
 
-**Mixed.** All four happen on a managed cluster in much the same way. What a
-cloud adds is evidence from outside the cluster, which this book cannot
-reproduce:
+**Mixed.** All eight can happen on a managed cluster in much the same way,
+though the till's time-out needs network policy to be enforced
+([chapter 16](policy.md)). What a cloud adds is evidence from outside the
+cluster, which this book cannot reproduce:
 
 - the load balancer's view of which targets are healthy,
 - an audit trail of calls to the cloud's own API, including refused ones,
